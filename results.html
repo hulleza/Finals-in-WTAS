@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H2O Sense - Results</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+
+  nav a {
+    margin: 0 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    text-align: center;
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    color: #004a9f;
+    margin-bottom: 10px;
+  }
+
+  #totalWater {
+    font-size: 36px;
+    color: #000;
+    font-weight: 700;
+    background: #e9f8ff;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: inline-block;
+    animation: pop 0.5s ease-in-out;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h3 {
+    color: #0053c4;
+    margin-top: 25px;
+  }
+
+  .tip {
+    background: rgba(255,255,255,0.9);
+    border-left: 5px solid #0072ff;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+  }
+
+  .tip:hover {
+    transform: scale(1.02);
+  }
+
+  button {
+    background: #004aad;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 74, 173, 0.3);
+  }
+
+  button:hover {
+    background: #003577;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1> Your Water Usage Summary</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="audit.html">Water Audit</a>
+    <a href="results.html">Results</a>
+    <a href="tips.html">Tips</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Total Daily Water Usage:</h2>
+  <p id="totalWater"></p>
+
+  <h3>Personalized Water-Saving Tips</h3>
+  <div id="tips"></div>
+
+  <a href="audit.html"><button>Recalculate</button></a>
+</div>
+
+<script>
+  // Fetch stored result
+  const totalWater = localStorage.getItem('totalWater');
+
+  document.getElementById('totalWater').textContent = totalWater + ' liters/day';
+
+  // Generate dynamic tips
+  const tips = [];
+  if (totalWater > 300) tips.push('Take shorter showers to save more water.');
+  if (totalWater > 200) tips.push('Fix household leaks right away.');
+  tips.push('Use a bucket instead of a hose when washing vehicles.');
+  tips.push('Water plants early morning to reduce evaporation.');
+
+  const tipsContainer = document.getElementById('tips');
+  tips.forEach(tip => {
+      const div = document.createElement('div');
+      div.className = 'tip';
+      div.textContent = tip;
+      tipsContainer.appendChild(div);
+  });
+</script>
+
+</body>
+</html>

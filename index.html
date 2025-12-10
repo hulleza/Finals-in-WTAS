@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H2O Sense - Home</title>
+
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f7fbff;
+    color: #333;
+  }
+
+  /* Header */
+  header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(29, 146, 255, 0.9);
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  nav a {
+    margin: 0 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+
+  nav a:hover {
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* Hero Section */
+  .hero {
+    height: 80vh;
+    background: url('https://images.unsplash.com/photo-1521207418485-99c705420785?w=1200') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px;
+  }
+
+  .hero-box {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 80%;
+    max-width: 600px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+  }
+
+  h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #0d6cc7;
+  }
+
+  p {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
+  button {
+    background: #1d92ff;
+    color: white;
+    padding: 12px 28px;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    border-radius: 8px;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    background: #0f6ebb;
+    transform: translateY(-2px);
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>H2O Sense</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="audit.html">Water Audit</a>
+    <a href="results.html">Results</a>
+    <a href="tips.html">Tips</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-box">
+    <h2>Smart Water Usage Starts Here</h2>
+    <p>Smart water usage means using water efficiently and avoiding unnecessary waste. It involves being aware of how much water we consume in daily activities. By practicing smart usage, we help conserve resources and protect clean water for future generations.</p>
+    <a href="audit.html"><button>Start Audit</button></a>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>H2O Sense - Audit</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(to bottom, #7cd8ff, #e6fcff);
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background-size: 200px;
+    background-color: #008de6;
+    color: white;
+    padding: 30px 15px 70px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+  }
+
+  header h1 {
+    margin-top: 0;
+  }
+
+  nav a {
+    margin: 0 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 850px;
+    margin: -40px auto 20px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    animation: floatIn 0.6s ease-in-out;
+  }
+
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    text-align: center;
+    color: #005fad;
+    margin-bottom: 25px;
+  }
+
+  label {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  label::before {
+    content: "";
+    margin-right: 8px;
+    font-size: 18px;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #b6e3ff;
+    font-size: 15px;
+    background: #f8fdff;
+    transition: 0.3s;
+  }
+
+  input[type="number"]:focus {
+    border-color: #008de6;
+    box-shadow: 0 0 5px rgba(0,140,230,0.3);
+    outline: none;
+  }
+
+  button {
+    background: linear-gradient(135deg, #0086d8, #00c0ff);
+    color: white;
+    padding: 14px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    border-radius: 12px;
+    transition: 0.3s;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 6px 14px rgba(0, 160, 255, 0.3);
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #006fb7, #00a4d8);
+  }
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>H2O Sense - Audit</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="audit.html">Water Audit</a>
+    <a href="results.html">Results</a>
+    <a href="tips.html">Tips</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Track Your Daily Water Use</h2>
+  <form id="auditForm">
+    
+    <label>Shower (minutes/day):</label>
+    <input type="number" id="shower" min="0" />
+
+    <label>Toilet flushes/day:</label>
+    <input type="number" id="toilet" min="0" />
+
+    <label>Laundry loads/week:</label>
+    <input type="number" id="laundry" min="0" />
+
+    <label>Dishwasher loads/week:</label>
+    <input type="number" id="dishwasher" min="0" />
+
+    <label>Gardening (liters/day):</label>
+    <input type="number" id="garden" min="0" />
+
+    <button type="button" onclick="calculateWaterUsage()">
+        Calculate Water Footprint
+    </button>
+  </form>
+</div>
+
+<script>
+function calculateWaterUsage() {
+  const shower = parseInt(document.getElementById("shower").value) * 50 || 0;
+  const toilet = parseInt(document.getElementById("toilet").value) * 6 || 0;
+  const laundry = parseInt(document.getElementById("laundry").value) * 100 || 0;
+  const dishwasher = parseInt(document.getElementById("dishwasher").value) * 15 || 0;
+  const garden = parseInt(document.getElementById("garden").value) || 0;
+
+  const totalWater = shower + toilet + (laundry / 7) + (dishwasher / 7) + garden;
+  localStorage.setItem("totalWater", totalWater);
+  window.location.href = "results.html";
+}
+</script>
+
+</body>
+</html>
